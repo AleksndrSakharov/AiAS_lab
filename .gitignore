@@ -1,0 +1,45 @@
+# Build artifacts
+/build/
+/CMakeFiles/
+/CMakeCache.txt
+/cmake_install.cmake
+/Makefile
+/*.ninja
+/.ninja_deps
+/.ninja_log
+*.o
+*.obj
+*.a
+*.la
+*.lo
+*.so
+*.dll
+*.dylib
+*.exe
+*.out
+AlgorithmComparison
+
+# CTest / CMake aux
+/CTestTestfile.cmake
+/Testing/
+/CMakeScripts/
+
+# IDE / Editor
+/.vscode/
+/.idea/
+*.swp
+*.swo
+*.tmp
+
+# Python caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environments
+.venv/
+.env/
+
+# Logs
+*.log
