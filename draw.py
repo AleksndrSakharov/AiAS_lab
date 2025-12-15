@@ -1,5 +1,6 @@
 import os
 import matplotlib.pyplot as plt
+from matplotlib.ticker import AutoMinorLocator
 import glob
 
 DATA_DIR = "results"
@@ -24,7 +25,7 @@ for array_file in array_files:
 
     files_to_plot = [array_file, tree_file]
     
-    plt.figure(figsize=(10, 6))
+    plt.figure(figsize=(8, 8))
     
     for filepath in files_to_plot:
         label = "Array" if "_Array.txt" in filepath else "Tree"
@@ -73,6 +74,14 @@ for array_file in array_files:
     else:
         plt.xlabel("Number of vertices n")
     plt.ylabel("Time (s)")
+    ax = plt.gca()
+    # Square plotting area without distorting data scaling
+    ax.set_box_aspect(1)
+    # Fine grid to mimic notebook squares
+    ax.xaxis.set_minor_locator(AutoMinorLocator(4))
+    ax.yaxis.set_minor_locator(AutoMinorLocator(4))
+    ax.grid(True, which='major', linestyle='-', linewidth=0.6, alpha=0.55, color='black')
+    ax.grid(True, which='minor', linestyle='-', linewidth=0.3, alpha=0.35, color='black')
     plt.grid(True)
     plt.legend()
     plt.tight_layout()
