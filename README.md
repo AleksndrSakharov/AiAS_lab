@@ -8,6 +8,23 @@
 - Пакет экспериментов, повторяющий пункты задания 3.1–3.4: результаты кладутся в `results/VertexTest_*`, `EdgesTest_*`, `WeightTest_*`.
 - Скрипт `draw.py` строит графики по сохранённым результатам в `plots/`.
 
+## Структура кода и функции
+- `Edge` (`include/Graph.h`, `src/Graph.cpp`): хранит пару вершин и вес, переопределяет `<` (сортировка по весу) и `==`, вычисляет 64-битный ключ для дедупликации рёбер.
+- `Graph` (`include/Graph.h`, `src/Graph.cpp`):
+	- хранит число вершин, список рёбер и списки смежности; `_existing_edges` предотвращает повторные вставки;
+	- `AddEdge(v,u,w)` игнорирует петли и дубликаты, добавляет ребро в обе стороны;
+	- `Size`, `EdgeCount`, `GetEdges`, `GetVertexList`, `IsConnected` — базовые запросы к структуре;
+	- операторы ввода/вывода читают/печатают граф.
+- `DSUArray` (`include/DSUArray.h`, `src/DSUArray.cpp`): наивный DSU, хранит метку компоненты для каждой вершины; `UnionSet` линейно перенумеровывает все вершины с idX в idY; `Find`/`IsConnected` работают без сжатия пути.
+- `DSUTree` (`include/DSUTree.h`, `src/DSUTree.cpp`): DSU на деревьях с сжатием путей; `UnionSet` подвешивает корень X к корню Y без рангов.
+- `KruskalMstTemplate` (`src/Kruskal.cpp`): сортирует рёбра, проходит по ним, добавляя, пока не будет n-1 ребро; при несовязанности возвращает `{INF, {}}`; обёртки `KruskalArrayMst` и `KruskalTreeMst` подставляют нужный DSU.
+- `TestKit` и наследники (`testkit/testkit.h`, `testkit/testkit.cpp`):
+	- `BuildGraph` генерирует случайный граф; при `force_connected` сперва строит случайное остовное дерево, затем добивает рёбрами до нужной плотности, с ограничением числа попыток и опциональным `max_edges_override`;
+	- `CalcEdgesCount` выбирает число рёбер по типу теста (плотность n^2/10, полный граф, 1000·n, 100·n и т.п.);
+	- три варианта `GenerateAndRunTests` (Vertex/Edges/Weight) строят графы, меряют время двух реализаций Крускала, пишут строки формата `n m duration_ns ratio parameter` в `results/*.txt`;
+	- `RunSingleExperiment` строит один граф и возвращает времена/веса обеих реализаций.
+- `main.cpp`: CLI-обёртка; печатает текущий путь, парсит режимы `batch`/`single`, флаги `--allow-disconnected`, `--max-edges`; без аргументов запускает все батчи.
+
 ## Сборка
 ```bash
 cmake -S . -B build
